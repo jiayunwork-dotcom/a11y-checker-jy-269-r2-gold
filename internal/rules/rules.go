@@ -107,6 +107,9 @@ func checkHeadingOrder(doc *htmlparse.Document) []Issue {
 			continue
 		}
 		if first {
+			if l != 1 {
+				out = append(out, Issue{Rule: "heading-order", Severity: Moderate, Message: "页面应从一个 h1 标题开始"})
+			}
 			first = false
 		} else if l > prev+1 {
 			out = append(out, Issue{Rule: "heading-order", Severity: Moderate, Message: "标题层级从 h" + strconv.Itoa(prev) + " 跳到 h" + strconv.Itoa(l)})
